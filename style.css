@@ -18,7 +18,7 @@
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background: #f4f4f4;
   color: var(--text-primary);
 }
@@ -105,10 +105,16 @@ body {
   display: none;
   width: 0;
   background: var(--nav-bg);
-  padding: 28px 32px;
   overflow: hidden;
   border-left: 0 solid var(--border-color);
-  transition: width 0.3s ease;
+  transition: width 0.15s ease;
+}
+
+/* Fixed-width content so text never reflows while the panel's width animates;
+   the panel just clips it and reveals it from the left. */
+.panel-inner {
+  width: calc(var(--panel-width) - 1px);
+  padding: 28px 32px;
 }
 
 .filter-panel.rendering {
@@ -186,8 +192,8 @@ body {
 }
 
 .nav-item .chevron {
+  display: flex;
   color: #b0b0b0;
-  font-size: 18px;
 }
 
 .nav-item.active {
@@ -273,14 +279,12 @@ body {
 }
 
 .tree-chevron {
-  width: 18px;
+  display: flex;
+  width: 24px;
   flex-shrink: 0;
   color: #6b7280;
-  font-size: 19px;
-  font-weight: 700;
   transition: transform 0.15s ease;
   user-select: none;
-  text-align: center;
 }
 
 .tree-chevron.expanded {
@@ -381,7 +385,7 @@ body {
 }
 
 .subclass-list {
-  padding: 0 0 0 26px;
+  padding: 0 0 0 42px;
   display: flex;
   flex-direction: column;
 }
@@ -462,9 +466,18 @@ body {
     width: 100vw;
   }
   .filter-nav {
-    width: 40%;
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
   }
-  .filter-panel.visible {
-    width: 60%;
+  :root {
+    --panel-width: 60vw;
   }
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }

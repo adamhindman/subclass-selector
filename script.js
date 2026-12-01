@@ -165,7 +165,9 @@ function renderTree(key, groups) {
 
     const chevron = document.createElement("span");
     chevron.className = "tree-chevron";
-    chevron.textContent = "›";
+    // Material UI "ChevronRight" icon; rotated 90deg when expanded.
+    chevron.innerHTML =
+      '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>';
 
     const groupCheckbox = document.createElement("input");
     groupCheckbox.type = "checkbox";
@@ -305,13 +307,13 @@ function setActiveNavItem(key) {
 
 function showSecondLevel() {
   filterPanel.classList.add("rendering");
-  // Force layout so the width transition below actually animates from 0,
-  // instead of jumping straight to its end state in the same paint.
+  // Force layout so the width transition animates from 0 instead of
+  // jumping straight to its end state in the same paint.
   void filterPanel.offsetWidth;
   filterPanel.classList.add("visible");
 }
 
-function hideSecondLevelAnimated() {
+function hideSecondLevel() {
   if (!filterPanel.classList.contains("rendering")) return;
   filterPanel.classList.remove("visible");
   const handleEnd = (e) => {
@@ -324,7 +326,7 @@ function hideSecondLevelAnimated() {
 
 function closeSecondLevel() {
   setActiveNavItem(null);
-  hideSecondLevelAnimated();
+  hideSecondLevel();
   closeBtn.hidden = false;
 }
 

@@ -29,7 +29,7 @@
       <ul class="nav-list">
         <li class="nav-item" data-category="quick-filters" role="button" tabindex="0">
           <span>Quick Filters</span>
-          <span class="chevron">&rsaquo;</span>
+          <span class="chevron"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></span>
         </li>
       </ul>
 
@@ -38,32 +38,34 @@
       <ul class="nav-list">
         <li class="nav-item" data-category="cell-class" role="button" tabindex="0">
           <span>Cell Class & Subclass</span>
-          <span class="chevron">&rsaquo;</span>
+          <span class="chevron"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></span>
         </li>
         <li class="nav-item" data-category="gene" role="button" tabindex="0">
           <span>Gene</span>
-          <span class="chevron">&rsaquo;</span>
+          <span class="chevron"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></span>
         </li>
         <li class="nav-item" data-category="p-value" role="button" tabindex="0">
           <span>P-Value</span>
-          <span class="chevron">&rsaquo;</span>
+          <span class="chevron"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></span>
         </li>
         <li class="nav-item" data-category="variant" role="button" tabindex="0">
           <span>Variant</span>
-          <span class="chevron">&rsaquo;</span>
+          <span class="chevron"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></span>
         </li>
       </ul>
     </nav>
 
     <section id="filterPanel" class="filter-panel">
-      <div class="panel-header">
-        <h2 id="panelTitle" class="panel-title"></h2>
-        <button id="closeSecondLevelBtn" class="close-btn" aria-label="Close second-level filter panel">&times;</button>
-      </div>
-      <hr class="divider">
+      <div class="panel-inner">
+        <div class="panel-header">
+          <h2 id="panelTitle" class="panel-title"></h2>
+          <button id="closeSecondLevelBtn" class="close-btn" aria-label="Close second-level filter panel">&times;</button>
+        </div>
+        <hr class="divider">
 
-      <div id="panelBody" class="panel-body">
-        <!-- populated by JS -->
+        <div id="panelBody" class="panel-body">
+          <!-- populated by JS -->
+        </div>
       </div>
     </section>
   </div>
