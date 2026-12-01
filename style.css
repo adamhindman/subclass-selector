@@ -1,9 +1,13 @@
 :root {
   --nav-bg: #ffffff;
-  --nav-width: 260px;
+  --nav-width: 350px;
   --panel-width: 500px;
   --active-bg: #2c4e7c;
   --active-text: #ffffff;
+  --nav-text: #2f3337;
+  --nav-active-bg: #46769d;
+  --nav-chevron: #caced4;
+  --nav-divider: #e7e9eb;
   --text-primary: #1a1a1a;
   --text-secondary: #4a4a4a;
   --border-color: #e2e2e2;
@@ -103,7 +107,7 @@ body {
 .filter-nav {
   width: var(--nav-width);
   background: var(--nav-bg);
-  padding: 28px 0 28px 0;
+  padding: 30px 15px 15px;
   overflow-y: auto;
 }
 
@@ -120,7 +124,7 @@ body {
    the panel just clips it and reveals it from the left. */
 .panel-inner {
   width: calc(var(--panel-width) - 1px);
-  padding: 28px 30px;
+  padding: 30px 30px 15px;
 }
 
 .filter-panel.rendering {
@@ -135,7 +139,7 @@ body {
 }
 
 .panel-title {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
   margin: 0;
   padding: 0 15px;
@@ -154,17 +158,20 @@ body {
 }
 
 .nav-header {
-  padding: 0 15px;
+  padding: 0 30px;
+  margin-bottom: 50px;
 }
 
 .nav-header .panel-title {
   padding: 0;
+  font-size: 24px;
+  color: var(--nav-text);
 }
 
 .divider {
   border: none;
-  border-top: 1px solid var(--border-color);
-  margin: 0 15px 16px 15px;
+  border-top: 1px solid var(--nav-divider);
+  margin: 34px 15px 25px;
 }
 
 .filter-panel .divider {
@@ -181,9 +188,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 15px;
-  font-size: 16px;
-  color: var(--text-primary);
+  padding: 10px 30px;
+  font-size: 18px;
+  color: var(--nav-text);
   cursor: pointer;
   user-select: none;
 }
@@ -199,11 +206,11 @@ body {
 
 .nav-item .chevron {
   display: flex;
-  color: #b0b0b0;
+  color: var(--nav-chevron);
 }
 
 .nav-item.active {
-  background: var(--active-bg);
+  background: var(--nav-active-bg);
   color: var(--active-text);
 }
 
@@ -340,10 +347,10 @@ body {
 .tree-label {
   color: var(--GQTL-Accent-Gray-Text-Base, #353A3F);
   font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   font-style: normal;
-  font-weight: 600;
-  line-height: 18px;
+  font-weight: 500;
+  line-height: 21px;
   flex: 1;
 }
 
@@ -441,14 +448,14 @@ body {
 .subclass-name {
   color: var(--GQTL-Accent-Gray-Text-Base, #353A3F);
   font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   font-style: normal;
   font-weight: 400;
-  line-height: 18px;
+  line-height: 21px;
 }
 
 .subclass-desc {
-  font-size: 13px;
+  font-size: 14px;
   font-style: italic;
   color: #888;
 }
