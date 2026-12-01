@@ -2,10 +2,10 @@
   --nav-bg: #ffffff;
   --nav-width: 350px;
   --panel-width: 500px;
-  --active-bg: #2c4e7c;
+  --active-bg: #46769d;
   --active-text: #ffffff;
   --nav-text: #2f3337;
-  --nav-active-bg: #46769d;
+  --nav-active-bg: var(--active-bg);
   --nav-chevron: #caced4;
   --nav-divider: #e7e9eb;
   --text-primary: #1a1a1a;
@@ -196,7 +196,12 @@ body {
 }
 
 .nav-item:hover {
-  background: #f2f4f7;
+  background: var(--nav-active-bg);
+  color: var(--active-text);
+}
+
+.nav-item:hover .chevron {
+  color: var(--active-text);
 }
 
 .nav-item:focus-visible {
@@ -274,9 +279,6 @@ body {
   transition: background 0.1s ease;
 }
 
-.tree-header:hover {
-  background: #e8ecf3;
-}
 
 .tree-header:focus-visible {
   outline: 2px solid var(--active-bg);
@@ -456,7 +458,7 @@ body {
 
 .subclass-desc {
   font-size: 14px;
-  font-style: italic;
+  font-style: normal;
   color: #888;
 }
 
@@ -464,6 +466,19 @@ body {
   color: #999;
   font-size: 15px;
   padding-top: 8px;
+}
+
+/* L2 hover: blue text and checkbox border (no row background) */
+.checkbox-row:hover,
+.tree-header:hover .tree-label,
+.subclass-row:hover .subclass-name {
+  color: var(--active-bg);
+}
+
+.checkbox-row:hover input[type="checkbox"],
+.tree-header:hover input[type="checkbox"],
+.subclass-row:hover input[type="checkbox"] {
+  border-color: var(--active-bg);
 }
 
 @media (max-width: 640px) {
