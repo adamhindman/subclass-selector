@@ -100,6 +100,7 @@ const flyout = document.getElementById("flyout");
 const overlay = document.getElementById("overlay");
 const openBtn = document.getElementById("openFilterBtn");
 const closeBtn = document.getElementById("closeBtn");
+const closeSecondLevelBtn = document.getElementById("closeSecondLevelBtn");
 const navItems = document.querySelectorAll(".nav-item");
 const panelTitle = document.getElementById("panelTitle");
 const panelBody = document.getElementById("panelBody");
@@ -302,9 +303,29 @@ function setActiveNavItem(key) {
   });
 }
 
+function showSecondLevel() {
+  filterPanel.classList.add("rendering");
+  // Force layout so the width transition below actually animates from 0,
+  // instead of jumping straight to its end state in the same paint.
+  void filterPanel.offsetWidth;
+  filterPanel.classList.add("visible");
+}
+
+function hideSecondLevelAnimated() {
+  if (!filterPanel.classList.contains("rendering")) return;
+  filterPanel.classList.remove("visible");
+  const handleEnd = (e) => {
+    if (e.target !== filterPanel || e.propertyName !== "width") return;
+    filterPanel.classList.remove("rendering");
+    filterPanel.removeEventListener("transitionend", handleEnd);
+  };
+  filterPanel.addEventListener("transitionend", handleEnd);
+}
+
 function closeSecondLevel() {
   setActiveNavItem(null);
-  filterPanel.classList.remove("visible");
+  hideSecondLevelAnimated();
+  closeBtn.hidden = false;
 }
 
 function selectCategory(key) {
@@ -314,9 +335,12 @@ function selectCategory(key) {
     return;
   }
   setActiveNavItem(key);
-  filterPanel.classList.add("visible");
+  showSecondLevel();
+  closeBtn.hidden = true;
   renderCategory(key);
 }
+
+closeSecondLevelBtn.addEventListener("click", closeSecondLevel);
 
 navItems.forEach((item) => {
   item.addEventListener("click", () => {

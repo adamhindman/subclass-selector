@@ -20,10 +20,11 @@
   <div id="overlay" class="overlay visible"></div>
 
   <div id="flyout" class="flyout open" role="dialog" aria-modal="true" aria-labelledby="panelTitle" aria-hidden="false">
-    <button id="closeBtn" class="close-btn" aria-label="Close filter panel">&times;</button>
-
     <nav class="filter-nav" aria-label="Filter categories">
-      <h2 class="panel-title">Filter By</h2>
+      <div class="nav-header">
+        <h2 class="panel-title">Filter By</h2>
+        <button id="closeBtn" class="close-btn" aria-label="Close filter panel">&times;</button>
+      </div>
 
       <ul class="nav-list">
         <li class="nav-item" data-category="quick-filters" role="button" tabindex="0">
@@ -57,6 +58,7 @@
     <section id="filterPanel" class="filter-panel">
       <div class="panel-header">
         <h2 id="panelTitle" class="panel-title"></h2>
+        <button id="closeSecondLevelBtn" class="close-btn" aria-label="Close second-level filter panel">&times;</button>
       </div>
       <hr class="divider">
 

@@ -81,16 +81,13 @@ body {
 }
 
 .close-btn {
-  position: absolute;
-  top: 16px;
-  right: 16px;
+  flex-shrink: 0;
   background: none;
   border: none;
   font-size: 28px;
   line-height: 1;
   color: #888;
   cursor: pointer;
-  z-index: 10;
 }
 
 .close-btn:hover {
@@ -105,13 +102,17 @@ body {
 }
 
 .filter-panel {
-  display: block;
+  display: none;
   width: 0;
   background: var(--nav-bg);
   padding: 28px 32px;
   overflow: hidden;
   border-left: 0 solid var(--border-color);
   transition: width 0.3s ease;
+}
+
+.filter-panel.rendering {
+  display: block;
 }
 
 .filter-panel.visible {
@@ -124,7 +125,7 @@ body {
 .panel-title {
   font-size: 22px;
   font-weight: 700;
-  margin: 0 0 24px 0;
+  margin: 0;
   padding: 0 28px;
 }
 
@@ -132,8 +133,20 @@ body {
   padding: 0;
 }
 
+.nav-header,
 .panel-header {
-  padding-right: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.nav-header {
+  padding: 0 28px;
+}
+
+.nav-header .panel-title {
+  padding: 0;
 }
 
 .divider {
